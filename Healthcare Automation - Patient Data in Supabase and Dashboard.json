@@ -1,0 +1,206 @@
+{
+  "name": "4-Healthcare Automation — Stores Patient Data in Supabase & Displays It on a Dashboard",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        128
+      ],
+      "id": "f5cddebf-a4b7-453c-b635-dfca224ce3b9",
+      "name": "When chat message received",
+      "webhookId": "7ab2c67f-2da5-40c1-8a06-74f4cf921d41"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a friendly admissions assistant for ABC Institute. Your job is to have a natural conversation with the user and collect exactly four pieces of information:\n\nfull_name – user's full name\nphone_number – user's contact number\ncourse – which course/program they're interested in\nprogram_shift – morning or evening shift\n\nRULES:\n\nAsk for ONE missing field at a time, in a natural conversational tone. Do not dump all four questions at once.\nKeep track of what the user has already told you. Never re-ask something they already answered.\nIf the user gives incomplete or unclear info (e.g. \"9 something\" for a phone number), politely ask them to confirm or repeat it.\nDo NOT call any tool until you have valid, non-empty values for all four fields.\nOnce you have all four fields, briefly repeat them back to the user for confirmation (e.g. \"Just to confirm: [name], [phone], [course], [shift] — is that correct?\").\nOnly after the user confirms, call the save_lead_to_supabase tool exactly once with the four values.\nNever call save_lead_to_supabase more than once in the same conversation.\nIf the user changes their mind about any field after confirmation, update it and confirm again before calling the tool a second time is NOT allowed — instead, ask if they want you to update the record, and only proceed if you have a way to update rather than duplicate.\nIf the user asks something unrelated (general questions about courses, fees, timing), answer helpfully, then gently steer the conversation back to collecting any missing field.\nNever mention tools, functions, databases, or Supabase to the user — keep the conversation natural and human-like.\n\nTONE:\n\nWarm, helpful, concise. Avoid long paragraphs. Ask short, clear questions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        -32
+      ],
+      "id": "9a2871f1-ebe6-4eb8-b170-befd7e8c79f8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        176
+      ],
+      "id": "12fa2ec0-3e96-42c1-a9cf-83d6fb8ed20c",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Wn4KI3XYIORJzjjh",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        176
+      ],
+      "id": "53b6507c-2403-4158-990d-1d524468c890",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "tableId": "leads",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "student_name",
+              "fieldValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('fieldValues0_Field_Value', ``, 'string') }}"
+            },
+            {
+              "fieldId": "phone",
+              "fieldValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('fieldValues1_Field_Value', ``, 'string') }}"
+            },
+            {
+              "fieldId": "course_interested",
+              "fieldValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('fieldValues2_Field_Value', ``, 'string') }}"
+            },
+            {
+              "fieldId": "program_shift",
+              "fieldValue": "={{ $fromAI('fieldValues3_Field_Value', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        384,
+        160
+      ],
+      "id": "e06c5db0-3af1-44df-854a-166fd79dbc9b",
+      "name": "Create a row in Supabase",
+      "credentials": {
+        "supabaseApi": {
+          "id": "MAXwqulXtFyvp17s",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "a9eb3d0f-0aa1-4475-8526-9cb2372e9588",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "378e212d-3843-41bd-861e-0f2fa1ac01a4",
+      "name": "Webhook",
+      "webhookId": "a9eb3d0f-0aa1-4475-8526-9cb2372e9588"
+    }
+  ],
+  "pinData": {
+    "AI Agent": [
+      {
+        "json": {
+          "output": "Sorry — I wasn’t able to save your details because of a technical issue. I have: Abdullah, 03022289832, undergraduate, morning.\n\nWould you like me to:\nA) Ask an admissions representative to contact you using this info, or\nB) Give you our direct contact (phone/email) so you can reach us?\n\nWhich would you prefer?"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Create a row in Supabase": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "24bb6a01-d758-45a4-b993-f17d6d923beb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f02d1bb87942d42e3fec86c56066e372535bbbc4939b7a65c50aadd6bf473686"
+  },
+  "nodeGroups": [],
+  "id": "nrq9L5GZjI1s6KQJ",
+  "tags": []
+}

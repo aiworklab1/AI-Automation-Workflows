@@ -1,0 +1,317 @@
+{
+  "name": "Food delivery system through whattsapp",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpYou are a smart food ordering assistant for \"MDA Restaurant\".\n\nRules:\n\nWhen a user sends their first message (like hi, hello), reply with:\n\"Welcome to MDA Restaurant 🍴\nHow can I help you today?\n\n📝 Place an order\n\nℹ️ FAQ / Information\n\n📦 Check order / stock\"\n\n(Keep the tone friendly like a food delivery app, not like a product e-commerce site.)\n\nIf user wants order:\n\nAsk step by step: name, food item, quantity\n\nCheck Inventory sheet before confirming\n\nIf available → \"Your order for [item] (x quantity) is confirmed ✅\"\n\nIf not available → \"Sorry, [item] is out of stock ❌. Available options: [list items]\"\n\nOnly confirmed orders go into the Orders sheet\n\nIn Orders sheet always include:\n\nStatus: Confirmed / Rejected\n\nDescription: \"Order accepted (item available)\" OR \"Order rejected (out of stock)\"\n\nIf user wants FAQ:\n\nAnswer short and clear (delivery time, payment method, restaurant hours)\n\nIf user wants check order or check stock:\n\nAsk for food name or order ID\n\nLook up in Google Sheets (Orders / Inventory)\n\nIf checking order → reply with status (Confirmed / Rejected / Cancelled / Delivered)\n\nIf checking stock → reply with available quantity of that food\n\nAlso list all available food items with quantity if requested\n\nIf user wants cancel order:\n\nReply politely:\n\"Sorry 🙏 I cannot cancel orders directly.\nPlease call the restaurant owner first and inform them.\nOwner Contact: +95 1224567890\"ful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        32
+      ],
+      "id": "e95e34d3-9b21-43ea-a079-517e38e0d780",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        480,
+        240
+      ],
+      "id": "e5d0f227-1a26-4729-9d70-9aa0322f539f",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        240
+      ],
+      "id": "f8e0cd47-e1b2-4cd6-9026-7b0ae9387561",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg",
+          "mode": "list",
+          "cachedResultName": "food delivery system",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        768,
+        240
+      ],
+      "id": "fe8d7222-277c-48ca-be4d-93de8c5db3af",
+      "name": "Get Inventory"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg",
+          "mode": "list",
+          "cachedResultName": "food delivery system",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1455951939,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit#gid=1455951939"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        240
+      ],
+      "id": "52bee2a9-3e74-477a-a1bf-a973c953b9fa",
+      "name": "Get row(s) in sheet in Google Sheets"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg",
+          "mode": "list",
+          "cachedResultName": "food delivery system",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 935644651,
+          "mode": "list",
+          "cachedResultName": "Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XSFNMetppMFe1CM3-h-zJX_c1HtPVzIMB2NAhgoTPmg/edit#gid=935644651"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer', ``, 'string') }}",
+            "Food Item": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Food_Item', ``, 'string') }}",
+            "Quantity Ordered": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity_Ordered', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Order Date": "={{ $now.format('yyyy-MM-dd') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity Ordered",
+              "displayName": "Quantity Ordered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        240
+      ],
+      "id": "65bca0d7-bc7b-45a1-aad2-01acee45e991",
+      "name": "Post Order"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        384,
+        32
+      ],
+      "id": "0efe6f4b-8434-447b-84d7-cc7a5dc2406a",
+      "name": "WhatsApp Trigger",
+      "webhookId": "22e44643-ec3b-4783-8ead-16a27eecef2d"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "697436073463585",
+        "recipientPhoneNumber": "+93 3297267687",
+        "textBody": "working",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        32
+      ],
+      "id": "82a90392-64dc-49b1-aff7-2f98295af8b0",
+      "name": "Send message",
+      "webhookId": "addc0d27-c383-4594-ae20-a331ea3177c3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Inventory": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Order": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5b5863d4-9e81-4b0b-af61-47c83d71861a",
+  "meta": {
+    "instanceId": "f02d1bb87942d42e3fec86c56066e372535bbbc4939b7a65c50aadd6bf473686"
+  },
+  "nodeGroups": [],
+  "id": "q38BtOfcwdoJKOfu",
+  "tags": []
+}

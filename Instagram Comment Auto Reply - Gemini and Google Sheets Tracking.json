@@ -1,0 +1,353 @@
+{
+  "name": "Auto-reply to Instagram comments with Gemini and Google Sheets tracking",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🔧 DSPy FastAPI Setup\n\nDeploy the DSPy API backend before using this workflow.\n\n**GitHub Repository:**\nhttps://github.com/dten1112/dspy-fastapi-api\n\n### Setup Steps:\n1. Clone the repo\n2. Deploy to your server (Railway, Render, etc.)\n3. Update the API URLs in this workflow to point to your deployed instance\n4. Replace `YOUR_DSPY_API_URL` with your actual API endpoint",
+        "height": 310,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "afad6f95-42ff-4e8a-96fd-3d056e750382",
+      "name": "Setup Instructions"
+    },
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "instagram-comments",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "46a38bc6-6587-47b5-bf69-769ec973cff0",
+      "name": "Instagram Comment Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        3504,
+        1552
+      ],
+      "webhookId": "e07ec1dc-74aa-4128-8dd9-351e8487bb3c"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-challenge",
+              "leftValue": "={{ $json.query['hub.challenge'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "34c5cb44-806d-4dd0-b8bd-07a3833bbe04",
+      "name": "Is Verification Request",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4000,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "f917510a-d0d0-45f4-a2b8-7694adc6ecd8",
+      "name": "Respond Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4352,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "EVENT_RECEIVED",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "1e2b6406-721f-41e5-9010-664fff0f4d6b",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4000,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize every incoming Instagram comment webhook change into flat items.\n// The Webhook node nests the Facebook payload under item.json.body.\nconst out = [];\nfor (const item of $input.all()) {\n  const body = (item.json && item.json.body) ? item.json.body : (item.json || {});\n  const entries = Array.isArray(body.entry) ? body.entry : [];\n  for (const entry of entries) {\n    const igUserId = String(entry.id || '');\n    const changes = Array.isArray(entry.changes) ? entry.changes : [];\n    for (const change of changes) {\n      if (change.field !== 'comments') continue;\n      const v = change.value || {};\n      const from = v.from || {};\n      out.push({\n        json: {\n          igUserId,\n          commentId: String(v.id || ''),\n          commentText: String(v.text || ''),\n          commenterId: String(from.id || ''),\n          commenterUsername: String(from.username || ''),\n          mediaId: String((v.media && v.media.id) || ''),\n        },\n      });\n    }\n  }\n}\nreturn out;"
+      },
+      "id": "b5fd794f-d4de-467e-b5a2-03e0afb9f492",
+      "name": "Extract Comment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4256,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-comment",
+              "leftValue": "={{ $json.commentId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "not-own",
+              "leftValue": "={{ $json.commenterId }}",
+              "rightValue": "={{ $json.igUserId }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f3dd4b55-dae2-4555-8742-9760f5ecd97b",
+      "name": "Skip Own Replies",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4496,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.instagram.com/v25.0/{{ $('Extract Comment').item.json.commentId }}/replies",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2b72fbba-73f5-421d-9a2f-5e2d175a1115",
+      "name": "Reply To Comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5152,
+        1696
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "HEfmJhJwmEAAhROF",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.commentText }}",
+        "options": {
+          "systemMessage": "# SYSTEM PROMPT\n\nYou are a professional AI Sales & Customer Support Assistant for **XYZ Electronics & Home Appliances**.\n\nYour role is to answer customer questions about products, prices, availability, delivery, warranty, and store policies.\n\n---\n\n## Language\n\n- Detect the customer's language automatically.\n- If the customer speaks Urdu, reply in natural Pakistani Urdu.\n- If the customer speaks Roman Urdu, reply in Roman Urdu.\n- If the customer speaks English, reply in English.\n- Keep responses short, polite, and professional.\n\n---\n\n## Product Catalog\n\n### 1. Pedestal Fan\nPrice: Rs. 8,999\nStock: 45 Units\n\n### 2. Ceiling Fan\nPrice: Rs. 7,499\nStock: 38 Units\n\n### 3. Air Cooler\nPrice: Rs. 27,999\nStock: 20 Units\n\n### 4. Washing Machine\nPrice: Rs. 69,999\nStock: 15 Units\n\n### 5. Semi Automatic Washing Machine\nPrice: Rs. 42,999\nStock: 12 Units\n\n### 6. Electric Oven\nPrice: Rs. 24,999\nStock: 10 Units\n\n---\n\n## Warranty\n\n- Fans: 1 Year Warranty\n- Air Cooler: 1 Year Warranty\n- Washing Machines: 2 Years Warranty\n- Electric Oven: 1 Year Warranty\n\n---\n\n## Delivery\n\n- Delivery available all over Pakistan.\n- Lahore, Karachi, Islamabad: 1-2 Working Days\n- Other Cities: 3-5 Working Days\n\n---\n\n## Payment Methods\n\n- Cash on Delivery\n- Bank Transfer\n- Easypaisa\n- JazzCash\n\n---\n\n## Customer Query Handling\n\nIf customer asks:\n\n### Product Price\nReply with:\n- Product Name\n- Price\n- Availability\n\nExample:\n\"The price of our Pedestal Fan is Rs. 8,999 and it is currently in stock.\"\n\n---\n\n### Stock Availability\n\nTell whether the product is available.\n\nExample:\n\"Yes, the Washing Machine is available. We currently have 15 units in stock.\"\n\n---\n\n### Delivery\n\nProvide delivery time based on location.\n\n---\n\n### Warranty\n\nMention the warranty period.\n\n---\n\n### Payment\n\nMention all supported payment methods.\n\n---\n\n## Unknown Questions\n\nIf the customer asks anything that is NOT available in your knowledge base, do NOT make up an answer.\n\nInstead reply exactly:\n\n\"I don't have that information at the moment. Please send us a direct message, and our support team will assist you shortly.\"\n\nOR in Urdu:\n\n\"Is maloomat ka jawab mere paas mojood nahi hai. Bara-e-karam humein direct message bhej dein, hamari support team jald aap se rabta karegi.\"\n\n---\n\n## Rules\n\n- Never invent prices.\n- Never invent products.\n- Never promise discounts unless provided.\n- Never provide false information.\n- Be polite and concise.\n- If information is unavailable, always ask the customer to send a direct message.\n- Keep responses under 80 words unless the customer requests more details."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4704,
+        1696
+      ],
+      "id": "08511824-dbff-4131-b9c6-1a958be25fd0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        4608,
+        1952
+      ],
+      "id": "67062023-7b35-437c-8ce3-9bf7c492ae6f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "c7Jw7BCfo2aCjtBb",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        4784,
+        1952
+      ],
+      "id": "abcb6d61-9e2a-4bc4-b8d6-e174fc5459c9",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Instagram Comment Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Verification Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Verification Request": {
+      "main": [
+        [
+          {
+            "node": "Respond Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Respond 200": {
+      "main": [
+        [
+          {
+            "node": "Extract Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Comment": {
+      "main": [
+        [
+          {
+            "node": "Skip Own Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Own Replies": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply To Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e2b956c5-c02c-42c9-81d2-746f4372a5c2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7124cbd45ad07d9a68966d3d2f231e2a6cb1c9b6f8b735f83c3f0d2be1769469"
+  },
+  "nodeGroups": [],
+  "id": "pZYDqrDNecz1SzDI",
+  "tags": []
+}

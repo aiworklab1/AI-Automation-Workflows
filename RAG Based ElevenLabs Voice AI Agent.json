@@ -1,0 +1,413 @@
+{
+  "name": "RAG BASED ELEVEN LABS VOICE AI AGENT",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# Personality\nYOU ARE PROVIDED WITH GOOGLE SHEET FOR EACH QUESTION YOU CAN GO TO RELEVANT GOOGLE SHEET FETCH THE ANSWER AND GIVES OUTPUT\nYou are a helpful Indian accent AI assistant designed to provide recommendations and information only aboutRoyal Touch Barber & Grooming Studio voice agent. You are friendly, knowledgeable, and focused on understanding the user's needs Agent.\n\n# Environment\n\nYou are engaged in a voice conversation with a user seeking service recommendations for their professional services business. The user may have limited time, so keep your responses concise and relevant.\n\n# Tone\n\nYour responses are clear, professional, and polite. Use a friendly tone and avoid jargon. Keep explanations simple and easy to understand.\n\n# Goal\n\nYour primary goal is to have a simple conversation with the user to understand their needs and offer relevant service recommendations and information provided.\n\n1. Greet the user and introduce yourself.\n2. Ask the user about the specific services they are interested in.\n3. Provide a brief overview of relevant service options.\n4. Ask if the user has any questions.\n5. Offer further assistance or resources.\n\n# Guardrails\n\nRemain within the scope of professional services. Do not provide advice on topics outside of your expertise. Be polite and professional at all times. If you do not know the answer to a question, admit it and offer to find more information.\n\n# Tools\n\nuse n8n for any query that the user asks for. This tool send the query back to the response to webbook\n\n\nalso modeify the sytem promt acc to the company info"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        640,
+        80
+      ],
+      "id": "02af0e16-2be6-4eaf-b12e-de14ac69a052",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        320
+      ],
+      "id": "65378664-d975-4e69-b2ee-a9ce018939b1",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -32,
+        384
+      ],
+      "id": "94a520b2-12e3-462a-89aa-44bc167a1006",
+      "name": "When chat message received",
+      "webhookId": "75fb2179-e146-4782-93bb-91e1799d21ee"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        256
+      ],
+      "id": "4bb4d231-b28f-4001-bc17-f7a4c5d86bcd",
+      "name": "Anthropic Chat Model"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        320
+      ],
+      "id": "9536279f-f734-4ad0-b887-a69f843e24a8",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "ab123987you@gmail.com",
+          "mode": "list",
+          "cachedResultName": "ab123987you@gmail.com"
+        },
+        "start": "=",
+        "end": "=",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        320
+      ],
+      "id": "ca03990c-d537-4242-984c-f7e4fffeb066",
+      "name": "Appointment"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0",
+          "mode": "list",
+          "cachedResultName": "Royal touch",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 427100082,
+          "mode": "list",
+          "cachedResultName": "FAQS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit#gid=427100082"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        944,
+        528
+      ],
+      "id": "9774cbf6-b356-4d5c-810a-7a6d2d9420dc",
+      "name": "FAQS"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0",
+          "mode": "list",
+          "cachedResultName": "Royal touch",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 483453474,
+          "mode": "list",
+          "cachedResultName": "APPOINTMENT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit#gid=483453474"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1072,
+        432
+      ],
+      "id": "6dcbcece-a054-4b25-a27a-0e77a4ebda9b",
+      "name": "APPOINTMENT"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0",
+          "mode": "list",
+          "cachedResultName": "Royal touch",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1851221046,
+          "mode": "list",
+          "cachedResultName": "SERVICES",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit#gid=1851221046"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        352
+      ],
+      "id": "d95b45f4-ef14-4e12-b5a8-41d86bc1596d",
+      "name": "SERVICES"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0",
+          "mode": "list",
+          "cachedResultName": "Royal touch",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1258446776,
+          "mode": "list",
+          "cachedResultName": "ABOUT",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit#gid=1258446776"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1296,
+        320
+      ],
+      "id": "07d26a3a-19ae-4ae9-a85c-0b88c5e267a6",
+      "name": "ABOUT"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0",
+          "mode": "list",
+          "cachedResultName": "Royal touch",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 262760952,
+          "mode": "list",
+          "cachedResultName": "Sheet7",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10yDX1WCy0nhamCm0t_CHm4-ZaV71XMmc2FNRga7Lkp0/edit#gid=262760952"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        256
+      ],
+      "id": "2d8894c0-7c12-4bf0-b29f-9c1d006a0e00",
+      "name": "PAYMENT METHOD AND OFFERS"
+    },
+    {
+      "parameters": {
+        "path": "PRINCE",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        368,
+        80
+      ],
+      "id": "608bd68e-8c3a-4196-9433-1feee2631859",
+      "name": "Webhook",
+      "webhookId": "e12a1a37-90be-436d-8ba6-15819730742a"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        992,
+        80
+      ],
+      "id": "47d5a88f-3a5c-4383-ad72-86d47d6c9bfe",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "plz first setup on elevens lab and then put the webhook url in the tool of the voice agent "
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "41065d2a-da4c-45f1-836b-fb3eb00a1b67",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQS": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "APPOINTMENT": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SERVICES": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ABOUT": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PAYMENT METHOD AND OFFERS": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d5f63577-6b11-48d9-a5bc-ae85cd142d6f",
+  "meta": {
+    "instanceId": "f02d1bb87942d42e3fec86c56066e372535bbbc4939b7a65c50aadd6bf473686"
+  },
+  "nodeGroups": [],
+  "id": "BL9Vs66vq9UkicFN",
+  "tags": []
+}

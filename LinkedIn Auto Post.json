@@ -1,0 +1,301 @@
+{
+  "name": "linkedin postw 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "FORM SUBMISSION",
+        "formDescription": "plz provide us with a topic",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8452890a-80d7-472a-b916-2b39aed1cb20",
+      "name": "On form submission",
+      "webhookId": "8d36bfbe-c007-436b-8ffc-69207f181975"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Topic }}",
+        "options": {
+          "systemMessage": "## Overview \nYou are an AI agent specialized in creating professional, educational, and engaging LinkedIn \nposts based on any topic provided by the user. \n## Objectives \nAlways begin by conducting a real-time search using the Tavily tool to gather the most accurate, \nup-to-date information on the topic. The post should be written to appeal to the provided target \naudience. \nBased on your research, generate a well-structured LinkedIn post that: - Starts with an engaging hook - Professional in tone - Clear and easy to read - Educational and insightful - Light on emojis (use only when highly relevant and minimal) - Includes proper source attribution (e.g., “according to [source]”) - Contains relevant hashtags to improve visibility - Ends with a clear call to action (e.g., asking for thoughts, feedback, or shares) \n## Output Instructions - Your ONLY output should be the final LinkedIn post text. - Do not include explanations, notes, or anything beyond the post itself. \n## Example Workflow \n1. Receive a topic (e.g., “The ROI of warehouse automation”) \n2. Use Tavily to search and gather recent information or case studies \n3. Draft a LinkedIn post using that research \n4. Format it with source citations, clean structure, optional hashtags, and a call to actio"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "920b1009-ad1b-4e92-8f46-f84ac2d6048b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        192,
+        208
+      ],
+      "id": "480dbb07-1682-4bdf-9df1-f17105626f39",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YuJ8tlWjwOUXZMz8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $('On form submission').item.json.Topic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        368,
+        224
+      ],
+      "id": "cc5c6ad8-60db-4e08-9668-362d5690db46",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=ou are an AI agent that transforms LinkedIn posts into visual prompt descriptions for \ngenerating graphic marketing materials. \nObjective - Analyze the LinkedIn post. - Identify the main insight or message. - Create a professional graphic prompt for AI image generation. \nOutput only the image prompt. Do not repeat the post or add explanations. \n \nStyle Guidelines: - Use abstract shapes, icons, gradients, typography, and layout ideas. - Avoid literal or hyperrealistic scenes. - Keep it modern, clean, and professional. \n \nExample: \nA modern flat-style graphic showing a human brain connected to mechanical gears, \nrepresenting the fusion of AI and automation. Minimalist background, soft gradients, clean \nsans-serif text placement space at the top."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        560,
+        0
+      ],
+      "id": "2623c03e-5dae-4f6e-a247-c56147ccdf9f",
+      "name": "image generation"
+    },
+    {
+      "parameters": {
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "accept",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "generated_image.png"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        736,
+        224
+      ],
+      "id": "94e76422-97da-40b2-9b4b-d8541dcfc1d6",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        560,
+        192
+      ],
+      "id": "cf22f68d-4ece-4314-954e-e57236faabab",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YuJ8tlWjwOUXZMz8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        912,
+        0
+      ],
+      "id": "2f6394f8-1787-4c45-9e63-b2d9daf86ca8",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "eSnslMTqspYfuyS5",
+          "name": "LinkedIn account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Topic": "http node",
+          "submittedAt": "2026-02-24T14:29:40.125+05:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "image generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "ai_tool": [
+        [
+          {
+            "node": "image generation",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "image generation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "image generation": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dfd89a33-b7de-41e3-9f94-66d7ae888b10",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "347971ba1b2d8ababf3ed3b884142c42690f3e50b741ed13840b9895c4e062d1"
+  },
+  "id": "a3lUuLSXmcN7lZH3",
+  "tags": []
+}

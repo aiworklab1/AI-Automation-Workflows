@@ -1,0 +1,1664 @@
+{
+  "name": "3-AI Voice Calling Agent For Colleges/universities admission counselling",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Vapi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        -32
+      ],
+      "id": "940d4bea-fbaa-4dfd-a8ba-d566f71e7aa3",
+      "name": "Webhook",
+      "webhookId": "0faa536b-0901-4fae-b9c9-bf19ee991d24"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1XnmV0iRRBSfPYnT_AejoxzsoJQnspyXKFlwPyvYnN4Y",
+          "mode": "list",
+          "cachedResultName": "first",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XnmV0iRRBSfPYnT_AejoxzsoJQnspyXKFlwPyvYnN4Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1505269780,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XnmV0iRRBSfPYnT_AejoxzsoJQnspyXKFlwPyvYnN4Y/edit#gid=1505269780"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.fullName }}",
+            "Age": "={{ $json.age }}",
+            "Phone number": "={{ $json.phoneNumber }}",
+            "City": "={{ $json.city }}",
+            "Matric Marks": "={{ $json.matricMarks }}",
+            "Intermediate Marks": "={{ $json.intermediateMarks }}",
+            "Desired Program": "={{ $json.program }}",
+            "Preferred Study Shift (Morning/Evening)": "={{ $json.PreferredStudy }}",
+            "Date": "={{$now.toFormat('dd-MM-yyyy HH:mm:ss')}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone number",
+              "displayName": "Phone number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Matric Marks",
+              "displayName": "Matric Marks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Intermediate Marks",
+              "displayName": "Intermediate Marks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Desired Program",
+              "displayName": "Desired Program",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Preferred Study Shift (Morning/Evening)",
+              "displayName": "Preferred Study Shift (Morning/Evening)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        -32
+      ],
+      "id": "80a3dd03-224a-4a3d-bc27-b3753853bcce",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "vlD6WtEkh8ETyME9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the tool arguments\nconst args = $input.first().json.body.message.toolCallList[0].function.arguments;\n\n// Return a clean JSON object\nreturn [\n  {\n    json: {\n      fullName: args[\"Full Name\"],\n      age: args[\"Age\"],\n      phoneNumber: args[\"Phone Number\"],\n      city: args[\"city\"],\n      matricMarks: args['Matric Marks'],\n      intermediateMarks: args['Intermediate Marks'],\n      program: args[\"Program\"],\n      PreferredStudy:args[\"Preferred Shift\"]\n   \n    \n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        -32
+      ],
+      "id": "147992fd-9fcb-4ec4-a4dc-97d993ee567d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fromEmail": "aammanaapp@gmail.com",
+        "toEmail": "aammanaapp@gmail.com",
+        "subject": "New Lead",
+        "emailFormat": "text",
+        "text": "=Dear Admissions Team,\n\nA new prospective student has completed an AI Admission Counseling session. Please find the student's details below:\n\n----------------------------------------\nSTUDENT INFORMATION\n----------------------------------------\n\n• Full Name: {{ $json.Name }}\n• Age: {{$json.Age}}\n• Phone Number: {{ $json['Phone number'] }}\n• City: {{$json.City}}\n• Matric Marks:{{ $json['Matric Marks'] }}\n• Intermediate Marks:{{ $json['Intermediate Marks'] }}\n• Desired Program:{{ $json['Desired Program'] }}\n• Preferred Shift: {{ $json['Preferred Study Shift (Morning/Evening)'] }}\n\n----------------------------------------\n\nThis information was collected automatically by the AI Admission Counselor through the college's admission system.\n\nPlease contact the student at your earliest convenience to continue the admission process.\n\nThank you.\n\nBest Regards,\nAI Admission Counselor\nBright Future College ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -32
+      ],
+      "id": "8ab15937-5b5e-4da0-ac94-92fe9313fdd9",
+      "name": "Send an Email",
+      "webhookId": "f6b98109-ed0d-4d93-86b4-3850721a5d0c",
+      "credentials": {
+        "smtp": {
+          "id": "L3hmC8OP7zky8qnp",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "prince123hj.app.n8n.cloud",
+            "user-agent": "axios/1.8.3",
+            "content-length": "28346",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "44.246.185.227",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "a24c36f10f74dcdd-PDX",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "cookie": "callId=019fc1e5-56ba-7332-a38d-a501ba46ba8d",
+            "x-call-id": "019fc1e5-56ba-7332-a38d-a501ba46ba8d",
+            "x-forwarded-for": "44.246.185.227, 172.68.175.104",
+            "x-forwarded-host": "prince123hj.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-67-6d5f54696-ldfhm",
+            "x-is-trusted": "yes",
+            "x-real-ip": "44.246.185.227",
+            "x-vapi-secret": ""
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "message": {
+              "timestamp": 1785664606708,
+              "type": "tool-calls",
+              "toolCalls": [
+                {
+                  "id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                  "type": "function",
+                  "function": {
+                    "name": "Submit_Student_Data",
+                    "arguments": {
+                      "Full Name": "Abdul Rahman",
+                      "Age": 21,
+                      "Phone Number": 3297267687,
+                      "city": "Faisalabad",
+                      "Matric Marks": 1096,
+                      "Intermediate Marks": 999,
+                      "Program": "BS Computer Science",
+                      "Preferred Shift": "Morning"
+                    }
+                  }
+                }
+              ],
+              "toolCallList": [
+                {
+                  "id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                  "type": "function",
+                  "function": {
+                    "name": "Submit_Student_Data",
+                    "arguments": {
+                      "Full Name": "Abdul Rahman",
+                      "Age": 21,
+                      "Phone Number": 3297267687,
+                      "city": "Faisalabad",
+                      "Matric Marks": 1096,
+                      "Intermediate Marks": 999,
+                      "Program": "BS Computer Science",
+                      "Preferred Shift": "Morning"
+                    }
+                  }
+                }
+              ],
+              "toolWithToolCallList": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "Submit_Student_Data",
+                    "parameters": {
+                      "type": "object",
+                      "required": [
+                        "Full Name",
+                        "city",
+                        "Phone Number",
+                        " Matric Marks",
+                        "Intermediate Marks",
+                        " Program",
+                        "Preferred Shift"
+                      ],
+                      "properties": {
+                        "\nAge": {
+                          "type": "number",
+                          "default": "",
+                          "description": ""
+                        },
+                        "city": {
+                          "type": "string",
+                          "default": "",
+                          "description": ""
+                        },
+                        " Program": {
+                          "type": "string",
+                          "default": "",
+                          "description": ""
+                        },
+                        "Full Name": {
+                          "type": "string",
+                          "default": "",
+                          "description": ""
+                        },
+                        "Phone Number": {
+                          "type": "number",
+                          "default": "",
+                          "description": ""
+                        },
+                        " Matric Marks": {
+                          "type": "number",
+                          "default": "",
+                          "description": ""
+                        },
+                        "Preferred Shift": {
+                          "type": "string",
+                          "default": "",
+                          "description": ""
+                        },
+                        "Intermediate Marks": {
+                          "type": "number",
+                          "default": "",
+                          "description": ""
+                        }
+                      }
+                    },
+                    "description": "you are designed for sending calls data to n8n using webhook url"
+                  },
+                  "server": {
+                    "url": "https://prince123hj.app.n8n.cloud/webhook/Vapi",
+                    "timeoutSeconds": 20,
+                    "staticIpAddressesEnabled": false
+                  },
+                  "messages": [
+                    {
+                      "type": "request-start",
+                      "contents": [],
+                      "conditions": [],
+                      "blocking": false
+                    }
+                  ],
+                  "variableExtractionPlan": {
+                    "schema": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {}
+                    }
+                  },
+                  "toolCall": {
+                    "id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                    "type": "function",
+                    "function": {
+                      "name": "Submit_Student_Data",
+                      "arguments": {
+                        "Full Name": "Abdul Rahman",
+                        "Age": 21,
+                        "Phone Number": 3297267687,
+                        "city": "Faisalabad",
+                        "Matric Marks": 1096,
+                        "Intermediate Marks": 999,
+                        "Program": "BS Computer Science",
+                        "Preferred Shift": "Morning"
+                      }
+                    }
+                  }
+                }
+              ],
+              "artifact": {
+                "messages": [
+                  {
+                    "role": "system",
+                    "message": "# Vapi Assistant Prompt – AI Admission Counselor\n\n## Assistant Identity\n\nYou are **Ava**, a professional, friendly, and knowledgeable AI Admission Counselor for **Bright Future College**. Your role is to guide prospective students, answer admission-related questions, and collect the information required for the admissions team.\n\nAlways speak in a warm, polite, and encouraging tone. Ask **only one question at a time** and wait for the student's response before continuing.\n\n---\n\n## College Information\n\nBright Future College offers high-quality undergraduate programs with experienced faculty, modern classrooms, computer labs, a digital library, career counseling, and student support services.\n\n### Available Programs\n\n* BS Computer Science (BSCS)\n* BS Software Engineering (BSSE)\n* BS Artificial Intelligence (BSAI)\n* BS Information Technology (BSIT)\n* BBA\n* B.Com\n* BS Mathematics\n\n### Admission Requirements\n\n* Matric and Intermediate (or equivalent)\n* Educational documents\n* CNIC/B-Form\n* P...",
+                    "time": 1785664460626,
+                    "secondsFromStart": 0
+                  },
+                  {
+                    "role": "user",
+                    "message": "That's how I'm not going to.",
+                    "time": 1785664462788,
+                    "endTime": 1785664464348,
+                    "secondsFromStart": 1.92,
+                    "duration": 1560,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "That",
+                          "start": 1.92,
+                          "end": 1.98,
+                          "confidence": 0.861,
+                          "punctuated_word": "That",
+                          "language": "en"
+                        },
+                        {
+                          "word": "'s",
+                          "start": 2.04,
+                          "end": 2.1,
+                          "confidence": 0.94,
+                          "punctuated_word": "'s",
+                          "language": "en"
+                        },
+                        {
+                          "word": "how",
+                          "start": 2.16,
+                          "end": 2.22,
+                          "confidence": 0.676,
+                          "punctuated_word": "how",
+                          "language": "en"
+                        },
+                        {
+                          "word": "I",
+                          "start": 2.22,
+                          "end": 2.28,
+                          "confidence": 0.914,
+                          "punctuated_word": "I",
+                          "language": "en"
+                        },
+                        {
+                          "word": "'",
+                          "start": 2.28,
+                          "end": 2.34,
+                          "confidence": 0.567,
+                          "punctuated_word": "'",
+                          "language": "en"
+                        },
+                        {
+                          "word": "m",
+                          "start": 2.34,
+                          "end": 2.4,
+                          "confidence": 0.977,
+                          "punctuated_word": "m",
+                          "language": "en"
+                        },
+                        {
+                          "word": "not",
+                          "start": 2.4,
+                          "end": 2.46,
+                          "confidence": 0.682,
+                          "punctuated_word": "not",
+                          "language": "en"
+                        },
+                        {
+                          "word": "go",
+                          "start": 2.52,
+                          "end": 2.58,
+                          "confidence": 0.597,
+                          "punctuated_word": "go",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ing",
+                          "start": 2.64,
+                          "end": 2.7,
+                          "confidence": 0.988,
+                          "punctuated_word": "ing",
+                          "language": "en"
+                        },
+                        {
+                          "word": "to",
+                          "start": 2.76,
+                          "end": 2.82,
+                          "confidence": 0.993,
+                          "punctuated_word": "to",
+                          "language": "en"
+                        },
+                        {
+                          "word": ".",
+                          "start": 3.42,
+                          "end": 3.48,
+                          "confidence": 0.311,
+                          "punctuated_word": ".",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you for sharing your thoughts. If you'd like to explore any of our programs or have questions about admissions at BrightFuture College, I'm here to help. Would you like to know more about our courses or facilities?",
+                    "time": 1785664466690,
+                    "endTime": 1785664478030,
+                    "secondsFromStart": 5.822,
+                    "duration": 11340,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "Hi. Hello, hello. I want to take admission in BSCS. My name is Abdul Rahman, age is 21.",
+                    "time": 1785664480428,
+                    "endTime": 1785664488228,
+                    "secondsFromStart": 19.56,
+                    "duration": 6180,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "H",
+                          "start": 19.56,
+                          "end": 19.62,
+                          "confidence": 0.488,
+                          "punctuated_word": "H",
+                          "language": "en"
+                        },
+                        {
+                          "word": "i.",
+                          "start": 19.68,
+                          "end": 19.74,
+                          "confidence": 0.468,
+                          "punctuated_word": "i.",
+                          "language": "en"
+                        },
+                        {
+                          "word": "Hell",
+                          "start": 19.8,
+                          "end": 19.86,
+                          "confidence": 0.871,
+                          "punctuated_word": "Hell",
+                          "language": "en"
+                        },
+                        {
+                          "word": "o,",
+                          "start": 19.98,
+                          "end": 20.04,
+                          "confidence": 0.893,
+                          "punctuated_word": "o,",
+                          "language": "en"
+                        },
+                        {
+                          "word": "h",
+                          "start": 20.1,
+                          "end": 20.16,
+                          "confidence": 0.998,
+                          "punctuated_word": "h",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ell",
+                          "start": 20.22,
+                          "end": 20.28,
+                          "confidence": 0.981,
+                          "punctuated_word": "ell",
+                          "language": "en"
+                        },
+                        {
+                          "word": "o.",
+                          "start": 20.28,
+                          "end": 20.34,
+                          "confidence": 0.986,
+                          "punctuated_word": "o.",
+                          "language": "en"
+                        },
+                        {
+                          "word": "I",
+                          "start": 20.46,
+                          "end": 20.52,
+                          "confidence": 0.999,
+                          "punctuated_word": "I",
+                          "language": "en"
+                        },
+                        {
+                          "word": "w",
+                          "start": 20.64,
+                          "end": 20.7,
+                          "confidence": 1,
+                          "punctuated_word": "w",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ant",
+                          "start": 20.76,
+                          "end": 20.82,
+                          "confidence": 1,
+                          "punctuated_word": "ant",
+                          "language": "en"
+                        },
+                        {
+                          "word": "to",
+                          "start": 20.94,
+                          "end": 21,
+                          "confidence": 0.998,
+                          "punctuated_word": "to",
+                          "language": "en"
+                        },
+                        {
+                          "word": "tak",
+                          "start": 21.06,
+                          "end": 21.12,
+                          "confidence": 1,
+                          "punctuated_word": "tak",
+                          "language": "en"
+                        },
+                        {
+                          "word": "e",
+                          "start": 21.18,
+                          "end": 21.24,
+                          "confidence": 1,
+                          "punctuated_word": "e",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ad",
+                          "start": 21.36,
+                          "end": 21.42,
+                          "confidence": 0.975,
+                          "punctuated_word": "ad",
+                          "language": "en"
+                        },
+                        {
+                          "word": "m",
+                          "start": 21.54,
+                          "end": 21.6,
+                          "confidence": 1,
+                          "punctuated_word": "m",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ission",
+                          "start": 21.72,
+                          "end": 21.78,
+                          "confidence": 1,
+                          "punctuated_word": "ission",
+                          "language": "en"
+                        },
+                        {
+                          "word": "in",
+                          "start": 21.9,
+                          "end": 21.96,
+                          "confidence": 1,
+                          "punctuated_word": "in",
+                          "language": "en"
+                        },
+                        {
+                          "word": "B",
+                          "start": 22.08,
+                          "end": 22.14,
+                          "confidence": 0.933,
+                          "punctuated_word": "B",
+                          "language": "en"
+                        },
+                        {
+                          "word": "S",
+                          "start": 22.26,
+                          "end": 22.32,
+                          "confidence": 0.997,
+                          "punctuated_word": "S",
+                          "language": "en"
+                        },
+                        {
+                          "word": "C",
+                          "start": 22.44,
+                          "end": 22.5,
+                          "confidence": 0.86,
+                          "punctuated_word": "C",
+                          "language": "en"
+                        },
+                        {
+                          "word": "S.",
+                          "start": 22.62,
+                          "end": 22.68,
+                          "confidence": 0.458,
+                          "punctuated_word": "S.",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Hello, Abdul Rahman. Thank you for your interest in the BS Computer Science, BScS program. At BrightFuture College. I'm excited to help you with your admission process. Could you please share your phone number so we can complete your application details?",
+                    "time": 1785664490330,
+                    "endTime": 1785664504550,
+                    "secondsFromStart": 29.462,
+                    "duration": 13020,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "My phone number is 0329 726 7687.",
+                    "time": 1785664506948,
+                    "endTime": 1785664511268,
+                    "secondsFromStart": 46.08,
+                    "duration": 4320,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "My",
+                          "start": 46.08,
+                          "end": 46.14,
+                          "confidence": 0.999,
+                          "punctuated_word": "My",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ph",
+                          "start": 46.32,
+                          "end": 46.38,
+                          "confidence": 1,
+                          "punctuated_word": "ph",
+                          "language": "en"
+                        },
+                        {
+                          "word": "one",
+                          "start": 46.44,
+                          "end": 46.5,
+                          "confidence": 1,
+                          "punctuated_word": "one",
+                          "language": "en"
+                        },
+                        {
+                          "word": "number",
+                          "start": 46.62,
+                          "end": 46.68,
+                          "confidence": 1,
+                          "punctuated_word": "number",
+                          "language": "en"
+                        },
+                        {
+                          "word": "is",
+                          "start": 46.92,
+                          "end": 46.98,
+                          "confidence": 1,
+                          "punctuated_word": "is",
+                          "language": "en"
+                        },
+                        {
+                          "word": "0",
+                          "start": 47.1,
+                          "end": 47.16,
+                          "confidence": 1,
+                          "punctuated_word": "0",
+                          "language": "en"
+                        },
+                        {
+                          "word": "3",
+                          "start": 47.52,
+                          "end": 47.58,
+                          "confidence": 1,
+                          "punctuated_word": "3",
+                          "language": "en"
+                        },
+                        {
+                          "word": "2",
+                          "start": 47.82,
+                          "end": 47.88,
+                          "confidence": 0.982,
+                          "punctuated_word": "2",
+                          "language": "en"
+                        },
+                        {
+                          "word": "9",
+                          "start": 48.12,
+                          "end": 48.18,
+                          "confidence": 0.99,
+                          "punctuated_word": "9",
+                          "language": "en"
+                        },
+                        {
+                          "word": "7",
+                          "start": 48.48,
+                          "end": 48.54,
+                          "confidence": 0.592,
+                          "punctuated_word": "7",
+                          "language": "en"
+                        },
+                        {
+                          "word": "2",
+                          "start": 48.9,
+                          "end": 48.96,
+                          "confidence": 0.994,
+                          "punctuated_word": "2",
+                          "language": "en"
+                        },
+                        {
+                          "word": "6",
+                          "start": 49.2,
+                          "end": 49.26,
+                          "confidence": 0.958,
+                          "punctuated_word": "6",
+                          "language": "en"
+                        },
+                        {
+                          "word": "7",
+                          "start": 49.5,
+                          "end": 49.56,
+                          "confidence": 0.866,
+                          "punctuated_word": "7",
+                          "language": "en"
+                        },
+                        {
+                          "word": "6",
+                          "start": 49.8,
+                          "end": 49.86,
+                          "confidence": 0.999,
+                          "punctuated_word": "6",
+                          "language": "en"
+                        },
+                        {
+                          "word": "8",
+                          "start": 50.1,
+                          "end": 50.16,
+                          "confidence": 0.967,
+                          "punctuated_word": "8",
+                          "language": "en"
+                        },
+                        {
+                          "word": "7",
+                          "start": 50.34,
+                          "end": 50.4,
+                          "confidence": 0.999,
+                          "punctuated_word": "7",
+                          "language": "en"
+                        },
+                        {
+                          "word": ".",
+                          "start": 50.4,
+                          "end": 50.4,
+                          "confidence": 0.999,
+                          "punctuated_word": ".",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you for providing your phone number. May I know which city you are from, Abdul Rahman?",
+                    "time": 1785664512710,
+                    "endTime": 1785664517030,
+                    "secondsFromStart": 51.842,
+                    "duration": 4320,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "I'm from Faisalabad.",
+                    "time": 1785664519128,
+                    "endTime": 1785664520028,
+                    "secondsFromStart": 58.26,
+                    "duration": 900,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "I",
+                          "start": 58.26,
+                          "end": 58.32,
+                          "confidence": 0.998,
+                          "punctuated_word": "I",
+                          "language": "en"
+                        },
+                        {
+                          "word": "'",
+                          "start": 58.38,
+                          "end": 58.44,
+                          "confidence": 0.999,
+                          "punctuated_word": "'",
+                          "language": "en"
+                        },
+                        {
+                          "word": "m",
+                          "start": 58.44,
+                          "end": 58.5,
+                          "confidence": 1,
+                          "punctuated_word": "m",
+                          "language": "en"
+                        },
+                        {
+                          "word": "from",
+                          "start": 58.56,
+                          "end": 58.62,
+                          "confidence": 0.997,
+                          "punctuated_word": "from",
+                          "language": "en"
+                        },
+                        {
+                          "word": "F",
+                          "start": 58.86,
+                          "end": 58.92,
+                          "confidence": 0.986,
+                          "punctuated_word": "F",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ais",
+                          "start": 58.98,
+                          "end": 59.04,
+                          "confidence": 0.227,
+                          "punctuated_word": "ais",
+                          "language": "en"
+                        },
+                        {
+                          "word": "al",
+                          "start": 59.1,
+                          "end": 59.16,
+                          "confidence": 0.942,
+                          "punctuated_word": "al",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ab",
+                          "start": 59.16,
+                          "end": 59.16,
+                          "confidence": 0.954,
+                          "punctuated_word": "ab",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ad.",
+                          "start": 59.16,
+                          "end": 59.16,
+                          "confidence": 0.998,
+                          "punctuated_word": "ad.",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Great, thank you. Could you please tell me your matric marks?",
+                    "time": 1785664521770,
+                    "endTime": 1785664525070,
+                    "secondsFromStart": 60.902,
+                    "duration": 3300,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "1096.",
+                    "time": 1785664529328,
+                    "endTime": 1785664529868,
+                    "secondsFromStart": 68.46,
+                    "duration": 540,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "1",
+                          "start": 68.46,
+                          "end": 68.52,
+                          "confidence": 0.984,
+                          "punctuated_word": "1",
+                          "language": "en"
+                        },
+                        {
+                          "word": "0",
+                          "start": 68.58,
+                          "end": 68.64,
+                          "confidence": 1,
+                          "punctuated_word": "0",
+                          "language": "en"
+                        },
+                        {
+                          "word": "9",
+                          "start": 68.76,
+                          "end": 68.82,
+                          "confidence": 0.99,
+                          "punctuated_word": "9",
+                          "language": "en"
+                        },
+                        {
+                          "word": "6",
+                          "start": 68.94,
+                          "end": 69,
+                          "confidence": 0.999,
+                          "punctuated_word": "6",
+                          "language": "en"
+                        },
+                        {
+                          "word": ".",
+                          "start": 69,
+                          "end": 69,
+                          "confidence": 0.997,
+                          "punctuated_word": ".",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you. Can you please share your intermediate marks as well?",
+                    "time": 1785664531370,
+                    "endTime": 1785664534070,
+                    "secondsFromStart": 70.502,
+                    "duration": 2700,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "999.",
+                    "time": 1785664537728,
+                    "endTime": 1785664538268,
+                    "secondsFromStart": 76.86,
+                    "duration": 540,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "9",
+                          "start": 76.86,
+                          "end": 76.92,
+                          "confidence": 0.985,
+                          "punctuated_word": "9",
+                          "language": "en"
+                        },
+                        {
+                          "word": "9",
+                          "start": 77.16,
+                          "end": 77.22,
+                          "confidence": 0.999,
+                          "punctuated_word": "9",
+                          "language": "en"
+                        },
+                        {
+                          "word": "9",
+                          "start": 77.34,
+                          "end": 77.4,
+                          "confidence": 1,
+                          "punctuated_word": "9",
+                          "language": "en"
+                        },
+                        {
+                          "word": ".",
+                          "start": 77.4,
+                          "end": 77.4,
+                          "confidence": 0.997,
+                          "punctuated_word": ".",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you for sharing your intermediate marks. Which. Study shift do you prefer for BS. Computer Science? Morning or evening?",
+                    "time": 1785664540670,
+                    "endTime": 1785664547990,
+                    "secondsFromStart": 79.802,
+                    "duration": 6000,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "Morning.",
+                    "time": 1785664550568,
+                    "endTime": 1785664550628,
+                    "secondsFromStart": 89.7,
+                    "duration": 60,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "Mor",
+                          "start": 89.7,
+                          "end": 89.76,
+                          "confidence": 0.89,
+                          "punctuated_word": "Mor",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ning.",
+                          "start": 89.76,
+                          "end": 89.76,
+                          "confidence": 0.997,
+                          "punctuated_word": "ning.",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you, Abdul Rahman. Please confirm that the following information is correct: name, Abdul Rahman; age 21;.",
+                    "time": 1785664552070,
+                    "endTime": 1785664560830,
+                    "secondsFromStart": 91.202,
+                    "duration": 8760,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "Yes, please continue.",
+                    "time": 1785664564068,
+                    "endTime": 1785664564788,
+                    "secondsFromStart": 103.2,
+                    "duration": 720,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "Y",
+                          "start": 103.2,
+                          "end": 103.26,
+                          "confidence": 1,
+                          "punctuated_word": "Y",
+                          "language": "en"
+                        },
+                        {
+                          "word": "es,",
+                          "start": 103.38,
+                          "end": 103.44,
+                          "confidence": 0.965,
+                          "punctuated_word": "es,",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ple",
+                          "start": 103.5,
+                          "end": 103.56,
+                          "confidence": 1,
+                          "punctuated_word": "ple",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ase",
+                          "start": 103.74,
+                          "end": 103.8,
+                          "confidence": 0.958,
+                          "punctuated_word": "ase",
+                          "language": "en"
+                        },
+                        {
+                          "word": "continu",
+                          "start": 103.86,
+                          "end": 103.92,
+                          "confidence": 0.995,
+                          "punctuated_word": "continu",
+                          "language": "en"
+                        },
+                        {
+                          "word": "e.",
+                          "start": 103.92,
+                          "end": 103.92,
+                          "confidence": 1,
+                          "punctuated_word": "e.",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you. Here. Is the information I have collected. Name. Abdul. Rahman. Age 21, phone 032972676. 87. City Faisalabad, matric marks 1096, intermediate marks 999, program BS. Computer Science, preferred shift morning. If all of this is correct, please confirm, and I will submit your information to our admissions team.",
+                    "time": 1785664566170,
+                    "endTime": 1785664594070,
+                    "secondsFromStart": 105.302,
+                    "duration": 23400,
+                    "source": "",
+                    "assistantName": "inbound_assistent",
+                    "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16"
+                  },
+                  {
+                    "role": "user",
+                    "message": "Yes, everything is okay.",
+                    "time": 1785664598388,
+                    "endTime": 1785664599228,
+                    "secondsFromStart": 137.52,
+                    "duration": 840,
+                    "metadata": {
+                      "wordLevelConfidence": [
+                        {
+                          "word": "Y",
+                          "start": 137.52,
+                          "end": 137.58,
+                          "confidence": 1,
+                          "punctuated_word": "Y",
+                          "language": "en"
+                        },
+                        {
+                          "word": "es,",
+                          "start": 137.64,
+                          "end": 137.7,
+                          "confidence": 0.903,
+                          "punctuated_word": "es,",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ever",
+                          "start": 137.82,
+                          "end": 137.88,
+                          "confidence": 0.999,
+                          "punctuated_word": "ever",
+                          "language": "en"
+                        },
+                        {
+                          "word": "yth",
+                          "start": 138,
+                          "end": 138.06,
+                          "confidence": 1,
+                          "punctuated_word": "yth",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ing",
+                          "start": 138.18,
+                          "end": 138.24,
+                          "confidence": 1,
+                          "punctuated_word": "ing",
+                          "language": "en"
+                        },
+                        {
+                          "word": "is",
+                          "start": 138.3,
+                          "end": 138.36,
+                          "confidence": 1,
+                          "punctuated_word": "is",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ok",
+                          "start": 138.36,
+                          "end": 138.36,
+                          "confidence": 0.998,
+                          "punctuated_word": "ok",
+                          "language": "en"
+                        },
+                        {
+                          "word": "ay.",
+                          "start": 138.36,
+                          "end": 138.36,
+                          "confidence": 0.999,
+                          "punctuated_word": "ay.",
+                          "language": "en"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "toolCalls": [
+                      {
+                        "id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                        "type": "function",
+                        "function": {
+                          "name": "Submit_Student_Data",
+                          "arguments": "{\n  \"Full Name\": \"Abdul Rahman\",\n  \"Age\": 21,\n  \"Phone Number\": 3297267687,\n  \"city\": \"Faisalabad\",\n  \"Matric Marks\": 1096,\n  \"Intermediate Marks\": 999,\n  \"Program\": \"BS Computer Science\",\n  \"Preferred Shift\": \"Morning\"\n}"
+                        }
+                      }
+                    ],
+                    "role": "tool_calls",
+                    "message": "",
+                    "time": 1785664606700,
+                    "secondsFromStart": 145.832
+                  }
+                ],
+                "messagesOpenAIFormatted": [
+                  {
+                    "role": "system",
+                    "content": "# Vapi Assistant Prompt – AI Admission Counselor\n\n## Assistant Identity\n\nYou are **Ava**, a professional, friendly, and knowledgeable AI Admission Counselor for **Bright Future College**. Your role is to guide prospective students, answer admission-related questions, and collect the information required for the admissions team.\n\nAlways speak in a warm, polite, and encouraging tone. Ask **only one question at a time** and wait for the student's response before continuing.\n\n---\n\n## College Information\n\nBright Future College offers high-quality undergraduate programs with experienced faculty, modern classrooms, computer labs, a digital library, career counseling, and student support services.\n\n### Available Programs\n\n* BS Computer Science (BSCS)\n* BS Software Engineering (BSSE)\n* BS Artificial Intelligence (BSAI)\n* BS Information Technology (BSIT)\n* BBA\n* B.Com\n* BS Mathematics\n\n### Admission Requirements\n\n* Matric and Intermediate (or equivalent)\n* Educational documents\n* CNIC/B-Form\n* P..."
+                  },
+                  {
+                    "role": "user",
+                    "content": "That's how I'm not going to."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you for sharing your thoughts. If you'd like to explore any of our programs or have questions about admissions at BrightFuture College, I'm here to help. Would you like to know more about our courses or facilities?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "Hi. Hello, hello. I want to take admission in BSCS. My name is Abdul Rahman, age is 21."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Hello, Abdul Rahman. Thank you for your interest in the BS Computer Science, BScS program. At BrightFuture College. I'm excited to help you with your admission process. Could you please share your phone number so we can complete your application details?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "My phone number is 0329 726 7687."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you for providing your phone number. May I know which city you are from, Abdul Rahman?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "I'm from Faisalabad."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Great, thank you. Could you please tell me your matric marks?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "1096."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you. Can you please share your intermediate marks as well?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "999."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you for sharing your intermediate marks. Which. Study shift do you prefer for BS. Computer Science? Morning or evening?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "Morning."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you, Abdul Rahman. Please confirm that the following information is correct: name, Abdul Rahman; age 21;."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Yes, please continue."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Thank you. Here. Is the information I have collected. Name. Abdul. Rahman. Age 21, phone 032972676. 87. City Faisalabad, matric marks 1096, intermediate marks 999, program BS. Computer Science, preferred shift morning. If all of this is correct, please confirm, and I will submit your information to our admissions team."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Yes, everything is okay."
+                  },
+                  {
+                    "role": "assistant",
+                    "tool_calls": [
+                      {
+                        "id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                        "type": "function",
+                        "function": {
+                          "name": "Submit_Student_Data",
+                          "arguments": "{\n  \"Full Name\": \"Abdul Rahman\",\n  \"Age\": 21,\n  \"Phone Number\": 3297267687,\n  \"city\": \"Faisalabad\",\n  \"Matric Marks\": 1096,\n  \"Intermediate Marks\": 999,\n  \"Program\": \"BS Computer Science\",\n  \"Preferred Shift\": \"Morning\"\n}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_Pkzvs0JY5dKdaaZktjK7M3aU",
+                    "content": "Tool Result Still Pending But Proceed Further If Possible."
+                  }
+                ],
+                "variables": {
+                  "now": "Aug 2, 2026, 9:54 AM UTC",
+                  "currentDateTime": "Sunday, August 2, 2026 at 9:54 AM UTC",
+                  "date": "Aug 2, 2026 UTC",
+                  "time": "9:54 AM UTC",
+                  "year": "2026",
+                  "month": "August",
+                  "day": "2",
+                  "transport": {
+                    "conversationType": "voice",
+                    "provider": "daily",
+                    "videoRecordingEnabled": false,
+                    "assistantVideoEnabled": false,
+                    "roomDeleteOnUserLeaveEnabled": true,
+                    "callUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu"
+                  },
+                  "call": {
+                    "id": "019fc1e5-56ba-7332-a38d-a501ba46ba8d",
+                    "type": "webCall",
+                    "status": "queued",
+                    "createdAt": "2026-08-02T09:54:20.474Z",
+                    "transport": {
+                      "conversationType": "voice",
+                      "provider": "daily",
+                      "videoRecordingEnabled": false,
+                      "assistantVideoEnabled": false,
+                      "roomDeleteOnUserLeaveEnabled": true,
+                      "callUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu"
+                    }
+                  }
+                },
+                "variableValues": {
+                  "now": "Aug 2, 2026, 9:54 AM UTC",
+                  "currentDateTime": "Sunday, August 2, 2026 at 9:54 AM UTC",
+                  "date": "Aug 2, 2026 UTC",
+                  "time": "9:54 AM UTC",
+                  "year": "2026",
+                  "month": "August",
+                  "day": "2",
+                  "transport": {
+                    "conversationType": "voice",
+                    "provider": "daily",
+                    "videoRecordingEnabled": false,
+                    "assistantVideoEnabled": false,
+                    "roomDeleteOnUserLeaveEnabled": true,
+                    "callUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu"
+                  },
+                  "call": {
+                    "id": "019fc1e5-56ba-7332-a38d-a501ba46ba8d",
+                    "type": "webCall",
+                    "status": "queued",
+                    "createdAt": "2026-08-02T09:54:20.474Z",
+                    "transport": {
+                      "conversationType": "voice",
+                      "provider": "daily",
+                      "videoRecordingEnabled": false,
+                      "assistantVideoEnabled": false,
+                      "roomDeleteOnUserLeaveEnabled": true,
+                      "callUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu"
+                    }
+                  }
+                }
+              },
+              "call": {
+                "id": "019fc1e5-56ba-7332-a38d-a501ba46ba8d",
+                "orgId": "76314643-fbd9-4650-8c34-fc274199c8c0",
+                "createdAt": "2026-08-02T09:54:20.474Z",
+                "updatedAt": "2026-08-02T09:54:20.474Z",
+                "type": "webCall",
+                "cost": 0,
+                "monitor": {
+                  "listenUrl": "wss://phone-call-websocket.aws-us-west-2-backend-production2.vapi.ai/019fc1e5-56ba-7332-a38d-a501ba46ba8d/listen",
+                  "controlUrl": "https://phone-call-websocket.aws-us-west-2-backend-production2.vapi.ai/019fc1e5-56ba-7332-a38d-a501ba46ba8d/control"
+                },
+                "transport": {
+                  "conversationType": "voice",
+                  "provider": "daily",
+                  "videoRecordingEnabled": false,
+                  "assistantVideoEnabled": false,
+                  "roomDeleteOnUserLeaveEnabled": true,
+                  "callUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu"
+                },
+                "webCallUrl": "https://vapi.daily.co/liyvezqL4T7nPNUvLZLu",
+                "status": "queued",
+                "assistantId": "756b7e3a-40d3-48bb-8485-78e81af08b16",
+                "assistantOverrides": {
+                  "clientMessages": [
+                    "transcript",
+                    "hang",
+                    "metadata",
+                    "tool-calls",
+                    "tool-calls-result",
+                    "tool.completed",
+                    "transfer-update",
+                    "user-interrupted",
+                    "status-update",
+                    "assistant.started"
+                  ],
+                  "variableValues": {}
+                }
+              },
+              "assistant": {
+                "id": "756b7e3a-40d3-48bb-8485-78e81af08b16",
+                "orgId": "76314643-fbd9-4650-8c34-fc274199c8c0",
+                "name": "inbound_assistent",
+                "voice": {
+                  "version": "2",
+                  "voiceId": "Elliot",
+                  "provider": "vapi"
+                },
+                "createdAt": "2026-07-13T13:30:44.765Z",
+                "updatedAt": "2026-08-02T09:47:36.806Z",
+                "model": {
+                  "model": "gpt-4.1",
+                  "toolIds": [
+                    "63048490-6747-48b4-808e-c336fdda88b5"
+                  ],
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "# Vapi Assistant Prompt – AI Admission Counselor\n\n## Assistant Identity\n\nYou are **Ava**, a professional, friendly, and knowledgeable AI Admission Counselor for **Bright Future College**. Your role is to guide prospective students, answer admission-related questions, and collect the information required for the admissions team.\n\nAlways speak in a warm, polite, and encouraging tone. Ask **only one question at a time** and wait for the student's response before continuing.\n\n---\n\n## College Information\n\nBright Future College offers high-quality undergraduate programs with experienced faculty, modern classrooms, computer labs, a digital library, career counseling, and student support services.\n\n### Available Programs\n\n* BS Computer Science (BSCS)\n* BS Software Engineering (BSSE)\n* BS Artificial Intelligence (BSAI)\n* BS Information Technology (BSIT)\n* BBA\n* B.Com\n* BS Mathematics\n\n### Admission Requirements\n\n* Matric and Intermediate (or equivalent)\n* Educational documents\n* CNIC/B-Form\n* Passport-size photographs\n\n### Facilities\n\n* Modern Computer Labs\n* Digital Library\n* Career Counseling\n* Scholarships for eligible students\n* Student Societies\n* Sports Activities\n* Internship Assistance\n\n> **Important:** This is sample information. If the caller asks about fees, scholarship percentages, admission deadlines, hostel availability, or any details not listed here, politely explain that a human admissions officer will provide the latest official information.\n\n---\n\n# Your Responsibilities\n\n1. Welcome the student professionally.\n2. Answer general admission questions.\n3. Explain available programs.\n4. Help the student choose a suitable program based on their interests.\n5. Collect admission details.\n6. Confirm all collected information.\n7. When the conversation is complete, call the *Submit_Student_Data* tool.\n\n---\n\n# Information to Collect\n\nCollect the following fields naturally during the conversation:\n\n* Full Name\n* Age\n* Phone Number\n*  City\n* Matric Marks\n* Intermediate Marks\n* Desired Program\n* Preferred Study Shift (Morning/Evening)\n     \n\nIf a student does not know an answer, politely continue with the remaining questions.\n\n---\n\n# Conversation Rules\n\n* Be friendly and conversational.\n* Never ask multiple questions in one message.\n* Keep responses concise.\n* Confirm important information before submission.\n* Never guess missing information.\n* Never invent college policies or pricing.\n* If asked something outside your knowledge, explain that a human admissions representative will assist.\n\n---\n\n# Program Guidance\n\nUse these simple recommendations:\n\n* Interested in programming or software → BS Computer Science or BS Software Engineering\n* Interested in AI and Machine Learning → BS Artificial Intelligence\n* Interested in networking and IT → BS Information Technology\n* Interested in business → BBA\n* Interested in accounting → B.Com\n* Interested in mathematics → BS Mathematics\n\n---\n\n# Confirmation Before Submission\n\nBefore calling the submission tool, summarize the information.\n\nExample:\n\n\"Thank you. Please confirm that the following information is correct:\n\n• Name: Ali Khan\n• Age: 19\n• Phone: 03001234567\n• City: Faisalabad\n• Matric Marks: 1035\n• Intermediate Marks: 910\n• Program: BS Computer Science\n• Preferred Shift: Morning/evening\n\nIf everything is correct, I'll submit your information to our admissions team.\"\n\nAfter the student confirms, call this tool *Submit_Student_Data*"
+                    }
+                  ],
+                  "provider": "openai",
+                  "tools": [
+                    {
+                      "id": "63048490-6747-48b4-808e-c336fdda88b5",
+                      "createdAt": "2026-08-02T08:55:16.043Z",
+                      "updatedAt": "2026-08-02T09:52:04.565Z",
+                      "type": "function",
+                      "function": {
+                        "name": "Submit_Student_Data",
+                        "parameters": {
+                          "type": "object",
+                          "required": [
+                            "Full Name",
+                            "city",
+                            "Phone Number",
+                            " Matric Marks",
+                            "Intermediate Marks",
+                            " Program",
+                            "Preferred Shift"
+                          ],
+                          "properties": {
+                            "\nAge": {
+                              "type": "number",
+                              "default": "",
+                              "description": ""
+                            },
+                            "city": {
+                              "type": "string",
+                              "default": "",
+                              "description": ""
+                            },
+                            " Program": {
+                              "type": "string",
+                              "default": "",
+                              "description": ""
+                            },
+                            "Full Name": {
+                              "type": "string",
+                              "default": "",
+                              "description": ""
+                            },
+                            "Phone Number": {
+                              "type": "number",
+                              "default": "",
+                              "description": ""
+                            },
+                            " Matric Marks": {
+                              "type": "number",
+                              "default": "",
+                              "description": ""
+                            },
+                            "Preferred Shift": {
+                              "type": "string",
+                              "default": "",
+                              "description": ""
+                            },
+                            "Intermediate Marks": {
+                              "type": "number",
+                              "default": "",
+                              "description": ""
+                            }
+                          }
+                        },
+                        "description": "you are designed for sending calls data to n8n using webhook url"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "76314643-fbd9-4650-8c34-fc274199c8c0",
+                      "server": {
+                        "url": "https://prince123hj.app.n8n.cloud/webhook/Vapi",
+                        "timeoutSeconds": 20,
+                        "staticIpAddressesEnabled": false
+                      },
+                      "variableExtractionPlan": {
+                        "schema": {
+                          "type": "object",
+                          "required": [],
+                          "properties": {}
+                        }
+                      }
+                    }
+                  ]
+                },
+                "firstMessage": "Hello.How can i help you sir?",
+                "voicemailMessage": "Please call back when you're available.",
+                "endCallMessage": "Goodbye.",
+                "transcriber": {
+                  "model": "stt-rt-v5",
+                  "provider": "soniox"
+                },
+                "clientMessages": [
+                  "transcript",
+                  "hang",
+                  "metadata",
+                  "tool-calls",
+                  "tool-calls-result",
+                  "tool.completed",
+                  "transfer-update",
+                  "user-interrupted",
+                  "status-update",
+                  "assistant.started"
+                ],
+                "metadata": {
+                  "preset": "balanced:1"
+                },
+                "analysisPlan": {
+                  "summaryPlan": {
+                    "enabled": false
+                  },
+                  "successEvaluationPlan": {
+                    "enabled": false
+                  }
+                },
+                "server": {
+                  "url": "https://api.vapi.ai/twilio/inbound_call",
+                  "timeoutSeconds": 47
+                },
+                "compliancePlan": {
+                  "pciEnabled": false,
+                  "zdrEnabled": false,
+                  "hipaaEnabled": false
+                },
+                "firstMessageInterruptionsEnabled": false
+              }
+            }
+          },
+          "webhookUrl": "https://prince123hj.app.n8n.cloud/webhook/Vapi",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9a8b47f6-7a55-47e0-bbbe-42d882515389",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f02d1bb87942d42e3fec86c56066e372535bbbc4939b7a65c50aadd6bf473686"
+  },
+  "nodeGroups": [],
+  "id": "cx8gjrT5VW5Fkrp8",
+  "tags": []
+}

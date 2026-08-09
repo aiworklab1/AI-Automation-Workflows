@@ -1,0 +1,194 @@
+{
+  "name": "E-Commerce Order Notification Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/ecommerce-order",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0f2d0f27-b230-4181-880c-dcf94e5af9ab",
+      "name": "Webhook",
+      "webhookId": "e5e99fe1-8498-42a3-97f3-bb66648fef6a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "154d778e-0454-4c5c-800d-6fd5fff88b50",
+              "name": "Customer Name",
+              "value": "={{ $json.body.customer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "7ed74d22-000c-4bf6-9c07-22bcc9b40374",
+              "name": "Order Total",
+              "value": "={{ $json.body.order_total }}",
+              "type": "number"
+            },
+            {
+              "id": "0a2d15a3-ae78-4f37-8b59-74b1f5c82c97",
+              "name": "VIP",
+              "value": "={{ $json.body.vip }}",
+              "type": "boolean"
+            },
+            {
+              "id": "24b640d5-d6a4-4c4a-8290-331090542a92",
+              "name": "Items_Formatted",
+              "value": "={{ $json.body.items.map(i => `${i.name} (x${i.qty})`).join(\", \") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8c736465-2ebc-40f2-b527-67c38e6322bf",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09C8PCMQ3Z",
+          "mode": "list",
+          "cachedResultName": "new-channel"
+        },
+        "text": "=New Order:{{ $('Create a database page').item.json.id }}  \nVIP: {{ $('Create a database page').item.json.url }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        0
+      ],
+      "id": "e7096f97-2a48-4eae-bf52-90cc2f0d4216",
+      "name": "Slack",
+      "webhookId": "aff645d9-6cdb-4a90-b6da-2f67ae5fdd3c"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "2652762d-3ce6-800d-98c5-ea373d008ce1",
+          "mode": "list",
+          "cachedResultName": "Invoice",
+          "cachedResultUrl": "https://www.notion.so/2652762d3ce6800d98c5ea373d008ce1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "680a2d00-04d0-4e6d-abb9-9a07403a3aa2",
+      "name": "Create a database page"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "sendTo": "arhamkh6969@gmail.com",
+        "subject": "Hello World",
+        "message": "Good Bye",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "37cd2eea-27ed-49d6-8b51-c45a2a97988d",
+      "name": "Send a message",
+      "webhookId": "3bdc90ca-3b60-4271-9754-71c69415740b",
+      "credentials": {
+        "googleApi": {
+          "id": "vlD6WtEkh8ETyME9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3eb1e2cd-5c82-4b9d-995a-ebf506838444",
+  "meta": {
+    "instanceId": "f02d1bb87942d42e3fec86c56066e372535bbbc4939b7a65c50aadd6bf473686"
+  },
+  "nodeGroups": [],
+  "id": "q0EC8NdvC4bbCrwf",
+  "tags": []
+}
